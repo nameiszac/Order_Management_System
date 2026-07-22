@@ -12,7 +12,7 @@ Hello! 👋 I'm a 2nd-year B.Tech Information Technology student. This is my ful
 This project solves this by providing a unified digital dashboard for staff, and it even uses **Optical Character Recognition (OCR) AI** to automatically scan a photo of a menu and extract the items and prices instantly!
 
 ## 💡 Key Features
-- **AI Menu Import:** Upload an image of a physical menu, a PDF, or an Excel sheet, and the backend uses Tesseract.js (OCR) to automatically read and add the items to your digital database!
+- **OCR Menu Import:** Upload an image of a physical menu, a PDF, or an Excel sheet, and the backend uses Tesseract.js (OCR) to automatically read and add the items to your digital database!
 - **Real-Time Order Tracking:** Move orders through "Preparing", "Served", and "Completed" stages seamlessly.
 - **Dynamic Billing:** Automatically calculates 5% GST and Subtotals. Generates a beautiful digital receipt that can be downloaded as a PDF.
 - **Admin Dashboard:** Track daily revenue, GST collected, and total completed orders at a glance. Includes Light/Dark mode toggling.
