@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bistro 360 - Order Management</title>
+<link rel="stylesheet" href="styles.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">🍽️</span>
+      <h1>Bistro<span>360</span></h1>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-view="newOrder">➕ New Order</button>
+      <button class="nav-btn" data-view="preparing">🔥 Preparing <span class="badge" id="b-prep">0</span></button>
+      <button class="nav-btn" data-view="served">🍽️ Served <span class="badge" id="b-srv">0</span></button>
+      <button class="nav-btn" data-view="completed">✅ Completed <span class="badge" id="b-cmp">0</span></button>
+      <button class="nav-btn" data-view="dashboard">📊 Dashboard</button>
+      <button class="nav-btn" data-view="menus">🖼️ View Menu</button>
+      <button class="nav-btn" data-view="admin">⚙️ Admin Controls</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="time" id="clock"></div>
+      <button id="themeToggle" style="width:100%; margin-top:12px; background:var(--bg-hover); border:1px solid var(--border-strong); color:var(--text-main); padding:8px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:12px; transition:all 0.2s; font-weight:600;">🌞 Light Mode</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="view active" id="view-newOrder">
+      <header class="topbar">
+        <h2>Take New Order</h2>
+        <div class="search-wrap"><input id="searchMenu" placeholder="🔍 Search dish..."></div>
+      </header>
+      <div class="order-layout">
+        <div class="menu-panel">
+          <div class="categories" id="categories"></div>
+          <div class="menu-grid" id="menuGrid"></div>
+        </div>
+        <div class="cart-panel">
+          <h3>Current Order</h3>
+          <div class="cust-fields">
+            <input id="tableNo" placeholder="Table No.">
+            <input id="custName" placeholder="Customer Name (optional)">
+          </div>
+          <div class="cart-items" id="cartItems"><p class="empty">No items added</p></div>
+          <div class="cart-summary">
+            <div class="row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+            <div class="row"><span>GST (5%)</span><span id="gst">₹0</span></div>
+            <div class="row total"><span>Total</span><span id="total">₹0</span></div>
+            <button class="btn-primary" id="placeOrder">Place Order</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-preparing">
+      <header class="topbar"><h2>🔥 Preparing Orders</h2></header>
+      <div class="orders-grid" id="prepGrid"></div>
+    </section>
+
+    <section class="view" id="view-served">
+      <header class="topbar"><h2>🍽️ Served - Awaiting Payment</h2></header>
+      <div class="orders-grid" id="srvGrid"></div>
+    </section>
+
+    <section class="view" id="view-completed">
+      <header class="topbar">
+        <h2>✅ Completed Orders</h2>
+        <button class="btn-ghost" style="border-color:#ff6b6b;color:#ff6b6b;display:flex;align-items:center;gap:6px;" onclick="clearCompleted()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6"/></svg>
+          Clear History
+        </button>
+      </header>
+      <div class="orders-grid" id="cmpGrid"></div>
+    </section>
+
+    <section class="view" id="view-dashboard">
+      <header class="topbar"><h2>📊 Today's Dashboard</h2></header>
+      <div class="stats-grid" id="statsGrid"></div>
+    </section>
+
+    <section class="view" id="view-menus">
+      <header class="topbar">
+        <h2>🖼️ Menu Images</h2>
+        <button class="btn-ghost" style="border-color:#ff6b6b;color:#ff6b6b;display:flex;align-items:center;gap:6px;" onclick="deleteAllMenuImages()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6"/></svg>
+          Delete All
+        </button>
+      </header>
+      <div class="orders-grid" id="menuImagesGrid"></div>
+    </section>
+
+    <section class="view" id="view-admin">
+      <header class="topbar"><h2>⚙️ Admin Controls</h2></header>
+      <div class="menu-mgmt">
+        <div class="import-card full-span">
+          <h3>Restaurant Settings</h3>
+          <p>Update Billing Information</p>
+          <div class="settings-actions">
+            <button class="btn-primary" id="openGstinModalBtn">Update GSTIN</button>
+            <button class="btn-primary" id="openAddressModalBtn">Update Address</button>
+          </div>
+        </div>
+        <div class="import-card">
+          <h3>Upload Menu Image</h3>
+          <p>Upload your original menu images for customers to view.</p>
+          <input type="file" id="originalMenuFile" accept="image/*">
+          <button class="btn-primary" id="uploadOriginalMenuBtn">Upload Image</button>
+        </div>
+        <div class="import-card">
+          <h3>Scan and Import</h3>
+          <p>We will automatically extract items and prices using AI.</p>
+          <input type="file" id="menuImageFile" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.csv">
+          <button class="btn-primary" id="importImageBtn">Scan & Import</button>
+        </div>
+        <div class="add-card">
+          <h3>Add Item</h3>
+          <input id="m-name" placeholder="Name">
+          <input id="m-cat" placeholder="Category">
+          <input id="m-price" type="number" placeholder="Price">
+          <input id="m-desc" placeholder="Description">
+          <button class="btn-primary" id="addItemBtn">Add Item</button>
+        </div>
+        <div class="menu-list">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h3 style="margin: 0;">Current Menu</h3>
+            <select id="adminCategoryFilter" class="category-filter-select">
+              <option value="All">All Categories</option>
+            </select>
+          </div>
+          <div id="adminMenuGrid" style="max-height: 400px; overflow-y: auto; padding-right: 8px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-overlay" id="billModal">
+  <div class="modal bill-modal">
+    <div class="bill" id="billContent"></div>
+    <div class="bill-actions">
+      <select id="payMethod">
+        <option value="cash">💵 Cash</option>
+        <option value="card">💳 Card</option>
+        <option value="upi">📱 UPI</option>
+      </select>
+      <button class="btn-primary" id="confirmPay">Confirm Payment</button>
+    </div>
+    <div style="display: flex; gap: 8px; margin-top: 12px;">
+      <button class="btn-primary" id="downloadPdfBtn" style="flex: 1; margin-top: 0; background: #4ecdc4; color: #16213e; box-shadow: none; display: none;">⬇️ Download PDF</button>
+      <button class="btn-ghost" id="closeBill" style="flex: 1; margin-top: 0; border: 1px solid rgba(255,255,255,0.1);">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="tokenModal">
+  <div class="modal token-modal">
+    <div class="check-anim">✓</div>
+    <h2>Order Placed!</h2>
+    <p>Your token number is</p>
+    <div class="token-num" id="tokenNum">--</div>
+    <p class="token-total" id="tokenTotal"></p>
+    <button class="btn-primary" id="closeToken">Done</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="settingModal">
+  <div class="modal">
+    <h2 id="settingModalTitle" style="margin-bottom: 8px;">Update Setting</h2>
+    <input id="settingInput" placeholder="..." style="width:100%; padding:10px; margin: 16px 0; background:#252540; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:8px; font-family:inherit;">
+    <div style="display:flex; gap:10px;">
+      <button class="btn-primary" id="confirmSettingBtn" style="margin-top:0;">Confirm</button>
+      <button class="btn-ghost" id="closeSettingModal">Cancel</button>
+    </div>
+  </div>
+</div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-overlay" id="lightboxOverlay" onclick="this.classList.remove('active')" style="cursor: pointer;">
+    <div style="position:relative; max-width:90%; max-height:90%;">
+      <img id="lightboxImg" src="" style="max-width:100%; max-height:90vh; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.5);">
+    </div>
+  </div>
+
+<div class="modal-overlay" id="editMenuModal">
+  <div class="modal">
+    <h2 style="margin-bottom: 8px;">Edit Menu Item</h2>
+    <div style="display:flex; flex-direction:column; gap:8px; margin: 16px 0;">
+      <input id="em-name" placeholder="Item Name" style="width:100%; padding:10px; background:#252540; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:8px; font-family:inherit;">
+      <input id="em-cat" placeholder="Category" style="width:100%; padding:10px; background:#252540; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:8px; font-family:inherit;">
+      <input id="em-price" type="number" placeholder="Price" style="width:100%; padding:10px; background:#252540; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:8px; font-family:inherit;">
+      <input id="em-desc" placeholder="Description" style="width:100%; padding:10px; background:#252540; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:8px; font-family:inherit;">
+    </div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn-primary" id="saveEditMenuBtn" style="margin-top:0;">Save</button>
+      <button class="btn-ghost" id="closeEditMenuModal">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<div class="ocr-loader-overlay" id="ocrLoader">
+  <div class="spinner"></div>
+  <div class="ocr-text">Scanning Menu...</div>
+  <div class="ocr-subtext">This can take up to 20 seconds depending on image size.</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="app.js?v=9"></script>
+</body>
+</html>

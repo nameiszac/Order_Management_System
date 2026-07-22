@@ -1,0 +1,14 @@
+[
+  { "name": "Margherita Pizza", "category": "Pizza", "price": 299, "description": "Classic cheese & tomato" },
+  { "name": "Pepperoni Pizza", "category": "Pizza", "price": 399, "description": "Loaded pepperoni" },
+  { "name": "Veg Burger", "category": "Burger", "price": 149, "description": "Crispy veg patty" },
+  { "name": "Chicken Burger", "category": "Burger", "price": 199, "description": "Grilled chicken" },
+  { "name": "Pasta Alfredo", "category": "Pasta", "price": 249, "description": "Creamy white sauce" },
+  { "name": "Penne Arrabbiata", "category": "Pasta", "price": 229, "description": "Spicy red sauce" },
+  { "name": "Caesar Salad", "category": "Salad", "price": 179, "description": "Fresh romaine, parmesan" },
+  { "name": "French Fries", "category": "Sides", "price": 99, "description": "Crispy golden fries" },
+  { "name": "Coca Cola", "category": "Beverages", "price": 59, "description": "Chilled 300ml" },
+  { "name": "Fresh Lime Soda", "category": "Beverages", "price": 79, "description": "Sweet/Salt" },
+  { "name": "Chocolate Brownie", "category": "Desserts", "price": 149, "description": "Warm with ice cream" },
+  { "name": "Cheesecake", "category": "Desserts", "price": 179, "description": "New York style" }
+]
